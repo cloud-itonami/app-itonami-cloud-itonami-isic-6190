@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-619-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6190",
+  "ontologySha256": "b5bf7a147433428c21d6aafdd3b9680fa6ef8f0b9e051449f591366823dc0f70",
+  "ontologyMetadataSha256": "d0c668f827d3623125c061e697b0e78efeed99277ec35208f86b17ed58e43520",
+  "sdkTreeSha256": "c8e16209a52b2f89c413e1048845427ee376b7c6b94999fd7aff254f24786bc4",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "49f1592af6fcd188f3f11761995306d4f9295a1683b4534a1ecb4e0fd22f8bd9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b47a5b6a3cf5fc9aefece8f1af68280770b3ab68cb696a2721c0780112fe4028"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b4d564e9a429bd9db84fdafeacaf4531f0d20ba7a9f9b0f9c7b0e445874f0810"
+    },
+    {
+      "path": "sdk/ontology/actions/applyBillingSuppression.ts",
+      "sha256": "fcc6a7da6d8ad0e66e05427c95eb6fd652e1c94ef97141a4ccd8c97d785283ee"
+    },
+    {
+      "path": "sdk/ontology/actions/approveLineIntake.ts",
+      "sha256": "a9714d886bd07426fb3fb14e8eafa7c34fd73425271ca9a438b926747130eef3"
+    },
+    {
+      "path": "sdk/ontology/actions/completeIdentityVerification.ts",
+      "sha256": "88bab82dca11c3b7fbd88bdfb65ecfb8cd57430fd7ee1c23b591293f4a130154"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateOperatorProfile.ts",
+      "sha256": "d9b81fc3944296168e08b57fbe1efe2bc79759bfa838f6a45982fa4d3b1cb502"
+    },
+    {
+      "path": "sdk/ontology/actions/executeNumberProvisioning.ts",
+      "sha256": "d483614775bfc80f9ec1755c8b9ce795481b4af045cd2684f695a88642f8038f"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveBillingDispute.ts",
+      "sha256": "809fd6106d3b1911eb2c639174a3301f544d308c8786bc6f5ca900e0ce582b45"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "602af2b5142529ddd1bb2fbc7bf79ab8d409f56bee1da20540a19bf77fbf0a5f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3d3c87f48a7c052291e7c4aed476de71e33cf21763dd807a4c956bed1c61f08d"
+    },
+    {
+      "path": "sdk/ontology/objects/BillingDisputeCase.ts",
+      "sha256": "47beeaf04baa63ca8ccb03b0e1c585a3b9eb9ccc2e01f0224555aea1770d2790"
+    },
+    {
+      "path": "sdk/ontology/objects/BillingRecordSuppression.ts",
+      "sha256": "c7ccc2498f1982d876349925490c712e6d4795eb34b28e7e917cb7a904e2b681"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentityVerificationRecord.ts",
+      "sha256": "fefe5d5440fb64c502073eecb2000fb115ad49e2b82f491f5998035ce054e6e1"
+    },
+    {
+      "path": "sdk/ontology/objects/LineIntakeRequest.ts",
+      "sha256": "c2a1e507683d24450d183c048bbd7a6fb0bc94d85892b346a314d2f4aec64845"
+    },
+    {
+      "path": "sdk/ontology/objects/NumberProvisioningOrder.ts",
+      "sha256": "21a708e4b4c2929de1e2c05ad910c47e03a74fdb9e0f718b72ac89bcfc08726c"
+    },
+    {
+      "path": "sdk/ontology/objects/TelecomOperatorProfile.ts",
+      "sha256": "b9bd932a12c040be75c26de809bf6321a18d2a291470ebeef90578e9403bf696"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

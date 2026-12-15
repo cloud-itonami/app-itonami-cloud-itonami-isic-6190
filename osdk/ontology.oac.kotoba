@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6190
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.telecomaccess6190.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6190")
+  (:iri-base "https://itonami.cloud/ns/telecom-access-6190#")
+
+  (class :telecom-access-6190/LineIntakeRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-access-6190/DomainGovernedArtifact])
+    (:primary-key :telecom-access-6190/entityId)
+    (:required [:telecom-access-6190/entityId :telecom-access-6190/requesterName :telecom-access-6190/requestedServiceType :telecom-access-6190/submissionTimestamp :telecom-access-6190/isApproved])
+    (:invariant "All telecom access actions must pass through the governor before execution; no provisioning or suppression may proceed without governor appr")
+    (:meaning "governor"))
+
+  (class :telecom-access-6190/IdentityVerificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-access-6190/DomainGovernedArtifact])
+    (:primary-key :telecom-access-6190/entityId)
+    (:required [:telecom-access-6190/entityId :telecom-access-6190/verificationMethod :telecom-access-6190/verificationScore :telecom-access-6190/verifiedAt :telecom-access-6190/isVerified])
+    (:invariant "A line intake request cannot be approved unless a linked IdentityVerificationRecord exists with isVerified=true and verificationScore >= 0.8")
+    (:meaning "gate"))
+
+  (class :telecom-access-6190/BillingDisputeCase
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-access-6190/DomainGovernedArtifact])
+    (:primary-key :telecom-access-6190/entityId)
+    (:required [:telecom-access-6190/entityId :telecom-access-6190/disputeAmount :telecom-access-6190/disputeCategory :telecom-access-6190/openedAt :telecom-access-6190/isResolved])
+    (:invariant "If a BillingDisputeCase remains unresolved for more than 30 days, it must be escalated and linked to a BillingRecordSuppression for review.")
+    (:meaning "escalation"))
+
+  (class :telecom-access-6190/NumberProvisioningOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-access-6190/DomainGovernedArtifact])
+    (:primary-key :telecom-access-6190/entityId)
+    (:required [:telecom-access-6190/entityId :telecom-access-6190/numberRangeStart :telecom-access-6190/numberRangeEnd :telecom-access-6190/provisionedCount :telecom-access-6190/provisionedAt])
+    (:invariant "A TelecomOperatorProfile must have isActive=true and a valid licenseTier before any NumberProvisioningOrder or LineIntakeRequest can be crea")
+    (:meaning "compliance"))
+
+  (class :telecom-access-6190/BillingRecordSuppression
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-access-6190/DomainGovernedArtifact])
+    (:primary-key :telecom-access-6190/entityId)
+    (:required [:telecom-access-6190/entityId :telecom-access-6190/suppressionReason :telecom-access-6190/suppressedAt :telecom-access-6190/isActive])
+    (:invariant "Every NumberProvisioningOrder execution must produce an immutable audit entry in the ledger with timestamp, operator, and count.")
+    (:meaning "audit"))
+
+  (class :telecom-access-6190/TelecomOperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-access-6190/DomainGovernedArtifact])
+    (:primary-key :telecom-access-6190/entityId)
+    (:required [:telecom-access-6190/entityId :telecom-access-6190/operatorName :telecom-access-6190/licenseTier :telecom-access-6190/registeredAt :telecom-access-6190/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Profile of a qualified community telecom operator authorized to run ISIC 6190 activities."))
+
+  (relation :telecom-access-6190/intakeRequestHasVerification
+    (:from :telecom-access-6190/LineIntakeRequest)
+    (:to :telecom-access-6190/IdentityVerificationRecord)
+    (:foreign-key :telecom-access-6190/entityId))
+
+  (relation :telecom-access-6190/verificationLinkedToDispute
+    (:from :telecom-access-6190/IdentityVerificationRecord)
+    (:to :telecom-access-6190/BillingDisputeCase)
+    (:foreign-key :telecom-access-6190/entityId))
+
+  (relation :telecom-access-6190/disputeTriggeredSuppression
+    (:from :telecom-access-6190/BillingDisputeCase)
+    (:to :telecom-access-6190/BillingRecordSuppression)
+    (:foreign-key :telecom-access-6190/entityId))
+
+  (relation :telecom-access-6190/operatorManagesProvisioning
+    (:from :telecom-access-6190/TelecomOperatorProfile)
+    (:to :telecom-access-6190/NumberProvisioningOrder)
+    (:foreign-key :telecom-access-6190/entityId))
+
+  (relation :telecom-access-6190/operatorOwnsIntakeRequests
+    (:from :telecom-access-6190/TelecomOperatorProfile)
+    (:to :telecom-access-6190/LineIntakeRequest)
+    (:foreign-key :telecom-access-6190/entityId))
+
+  (action :telecom-access-6190/approve-line-intake
+    (:target :telecom-access-6190/LineIntakeRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending line intake request after identity verification passes."))
+
+  (action :telecom-access-6190/complete-identity-verification
+    (:target :telecom-access-6190/IdentityVerificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an identity verification record as completed with a confidence score."))
+
+  (action :telecom-access-6190/resolve-billing-dispute
+    (:target :telecom-access-6190/BillingDisputeCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a billing dispute case as resolved and optionally trigger record suppression."))
+
+  (action :telecom-access-6190/execute-number-provisioning
+    (:target :telecom-access-6190/NumberProvisioningOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Provision numbers within the specified range for an order."))
+
+  (action :telecom-access-6190/apply-billing-suppression
+    (:target :telecom-access-6190/BillingRecordSuppression)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply a suppression to a billing record based on governance rules."))
+
+  (action :telecom-access-6190/deactivate-operator-profile
+    (:target :telecom-access-6190/TelecomOperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivate a telecom operator profile when license or compliance requirements are no longer met."))
+
+)
