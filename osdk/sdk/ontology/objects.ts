@@ -1,6 +1,6 @@
-export { BillingDisputeCase } from './objects/BillingDisputeCase.js';
-export { BillingRecordSuppression } from './objects/BillingRecordSuppression.js';
-export { IdentityVerificationRecord } from './objects/IdentityVerificationRecord.js';
-export { LineIntakeRequest } from './objects/LineIntakeRequest.js';
-export { NumberProvisioningOrder } from './objects/NumberProvisioningOrder.js';
-export { TelecomOperatorProfile } from './objects/TelecomOperatorProfile.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6190ConceptNode } from './objects/Isic6190ConceptNode.js';
+export { Isic6190CrosswalkEdge } from './objects/Isic6190CrosswalkEdge.js';
+export { Isic6190Receipt } from './objects/Isic6190Receipt.js';
+export { Isic6190SchemeEntry } from './objects/Isic6190SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
